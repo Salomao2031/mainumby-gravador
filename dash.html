@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mainumby · Dashboard</title>
+<style>
+body{margin:0;background:#0b0f14;color:#e8eef5;
+ font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ display:flex;align-items:center;justify-content:center;min-height:100dvh;text-align:center}
+#m{padding:24px;max-width:420px}
+#t{font-size:17px;font-weight:600;margin-bottom:8px}
+#b{color:#8fa1b5;font-size:14px}
+.err{color:#f28b93}
+</style>
+</head>
+<body>
+<div id="m">
+  <div id="t">Carregando o dashboard…</div>
+  <div id="b">aguarde</div>
+</div>
+<script>
+var t = document.getElementById('t'), b = document.getElementById('b');
+function falhou(msg){
+  t.textContent = 'Não consegui carregar';
+  t.className = 'err';
+  b.innerHTML = msg + '<br><br><a href="dashboard.html" style="color:#3ba55d">tentar de novo</a>';
+}
+fetch('dashboard.html?v=' + Date.now())
+  .then(function(r){
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.text();
+  })
+  .then(function(html){
+    if (html.indexOf('<!DOCTYPE') !== 0 && html.indexOf('<!doctype') !== 0) {
+      throw new Error('conteúdo inesperado');
+    }
+    document.open();
+    document.write(html);
+    document.close();
+  })
+  .catch(function(e){ falhou(e.message); });
+</script>
+</body>
+</html>
