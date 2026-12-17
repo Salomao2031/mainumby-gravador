@@ -1,3 +1,23 @@
-<!doctype html>
-<html><head><meta charset="utf-8"><title>Mainumby</title></head>
-<body><p>Publicando o gravador…</p></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mainumby · Gravação de voz</title>
+</head>
+<body>
+<div id="app">carregando…</div>
+<script>
+fetch('./gravador.html?v=' + Date.now())
+  .then(r => r.text())
+  .then(t => {
+    document.open();
+    document.write(t);
+    document.close();
+  })
+  .catch(e => {
+    document.getElementById('app').textContent = 'Falha ao carregar: ' + e.message;
+  });
+</script>
+</body>
+</html>
